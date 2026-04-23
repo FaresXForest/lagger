@@ -1,0 +1,355 @@
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local HttpService = game:GetService("HttpService")
+
+local LocalPlayer = Players.LocalPlayer
+
+
+local THEME = {
+    DeepVoid     = Color3.fromRGB(8, 0, 18),
+    DarkAbyss    = Color3.fromRGB(18, 0, 35),
+    ShadowPurple = Color3.fromRGB(35, 0, 65),
+    RoyalPurple  = Color3.fromRGB(80, 0, 160),
+    NeonPurple   = Color3.fromRGB(150, 0, 255),
+    ElectricViolet = Color3.fromRGB(180, 50, 255),
+    HotMagenta   = Color3.fromRGB(255, 0, 200),
+    GhostWhite   = Color3.fromRGB(230, 210, 255),
+    SilverMist   = Color3.fromRGB(180, 160, 210),
+}
+
+
+local active = false
+
+local function HandleCharacter(Character)
+    local Animator = Character:WaitForChild("Humanoid"):WaitForChild("Animator")
+    Animator.AnimationPlayed:Connect(function(AnimationTrack)
+        AnimationTrack:AdjustSpeed(-math.huge)
+        AnimationTrack:Stop()
+    end)
+    for _, AnimationTrack in Animator:GetPlayingAnimationTracks() do
+        AnimationTrack:AdjustSpeed(-math.huge)
+        AnimationTrack:Stop()
+    end
+end
+
+local function HandlePlayer(Player)
+    if Player == Players.LocalPlayer then return end
+    if Player.Character then task.spawn(HandleCharacter, Player.Character) end
+    Player.CharacterAdded:Connect(HandleCharacter)
+end
+
+for _, Player in Players:GetChildren() do HandlePlayer(Player) end
+Players.PlayerAdded:Connect(HandlePlayer)
+
+local function laggerLoop()
+    while active do
+        local Character = Players.LocalPlayer.Character
+        local Humanoid = Character and Character:FindFirstChild("Humanoid")
+        local Animator = Humanoid and Humanoid:FindFirstChild("Animator")
+        if Humanoid and Animator then
+            local Animation = Instance.new("Animation")
+            Animation.AnimationId = `http{HttpService:GenerateGUID()}=108713182294229`
+            local AnimationTrack = Animator:LoadAnimation(Animation)
+            AnimationTrack:Play(9e9, 9e9, 9e9)
+            RunService.PreRender:Wait()
+            AnimationTrack:AdjustSpeed(-math.huge)
+        end
+        RunService.Heartbeat:Wait()
+    end
+end
+
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "ZAIROS_DARK_FANTASY"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = CoreGui
+
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.BackgroundColor3 = THEME.DeepVoid
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.5, -100, 0.5, -60)
+MainFrame.Size = UDim2.new(0, 200, 0, 120)
+MainFrame.ClipsDescendants = true
+MainFrame.Active = true
+MainFrame.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 14)
+MainCorner.Parent = MainFrame
+
+
+local GlowOuter = Instance.new("Frame")
+GlowOuter.Name = "GlowOuter"
+GlowOuter.BackgroundTransparency = 1
+GlowOuter.Position = UDim2.new(0, -4, 0, -4)
+GlowOuter.Size = UDim2.new(1, 8, 1, 8)
+GlowOuter.ZIndex = 0
+GlowOuter.Parent = MainFrame
+
+local GlowOuterStroke = Instance.new("UIStroke")
+GlowOuterStroke.Thickness = 2.5
+GlowOuterStroke.Color = THEME.NeonPurple
+GlowOuterStroke.Transparency = 0.6
+GlowOuterStroke.Parent = GlowOuter
+
+local GlowOuterCorner = Instance.new("UICorner")
+GlowOuterCorner.CornerRadius = UDim.new(0, 16)
+GlowOuterCorner.Parent = GlowOuter
+
+
+local GlowInner = Instance.new("Frame")
+GlowInner.Name = "GlowInner"
+GlowInner.BackgroundTransparency = 1
+GlowInner.Position = UDim2.new(0, 2, 0, 2)
+GlowInner.Size = UDim2.new(1, -4, 1, -4)
+GlowInner.ZIndex = 2
+GlowInner.Parent = MainFrame
+
+local GlowInnerStroke = Instance.new("UIStroke")
+GlowInnerStroke.Thickness = 1.2
+GlowInnerStroke.Color = THEME.ElectricViolet
+GlowInnerStroke.Transparency = 0.3
+GlowInnerStroke.Parent = GlowInner
+
+local GlowInnerCorner = Instance.new("UICorner")
+GlowInnerCorner.CornerRadius = UDim.new(0, 12)
+GlowInnerCorner.Parent = GlowInner
+
+
+local BgGradient = Instance.new("UIGradient")
+BgGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, THEME.DeepVoid),
+    ColorSequenceKeypoint.new(0.5, THEME.DarkAbyss),
+    ColorSequenceKeypoint.new(1, THEME.ShadowPurple)
+})
+BgGradient.Rotation = 45
+BgGradient.Parent = MainFrame
+
+
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Name = "Title"
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.Position = UDim2.new(0, 0, 0, 6)
+TitleLabel.Size = UDim2.new(1, 0, 0, 22)
+TitleLabel.Font = Enum.Font.GothamBlack
+TitleLabel.Text = "FR HUB-رفع بنق الي ضدك"
+TitleLabel.TextColor3 = THEME.GhostWhite
+TitleLabel.TextSize = 16
+TitleLabel.TextStrokeTransparency = 0.8
+TitleLabel.TextStrokeColor3 = THEME.NeonPurple
+TitleLabel.Parent = MainFrame
+
+local TitleGradient = Instance.new("UIGradient")
+TitleGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, THEME.NeonPurple),
+    ColorSequenceKeypoint.new(0.5, THEME.HotMagenta),
+    ColorSequenceKeypoint.new(1, THEME.ElectricViolet)
+})
+TitleGradient.Parent = TitleLabel
+
+
+local SubLabel = Instance.new("TextLabel")
+SubLabel.Name = "Subtitle"
+SubLabel.BackgroundTransparency = 1
+SubLabel.Position = UDim2.new(0, 0, 0, 26)
+SubLabel.Size = UDim2.new(1, 0, 0, 14)
+SubLabel.Font = Enum.Font.GothamMedium
+SubLabel.Text = " رفع البنق الي ضدك لو ما انرفع رفع Recv "
+SubLabel.TextColor3 = THEME.SilverMist
+SubLabel.TextSize = 7
+SubLabel.TextTransparency = 0.25
+SubLabel.Parent = MainFrame
+
+
+local ExecuteBtn = Instance.new("TextButton")
+ExecuteBtn.Name = "ExecuteBtn"
+ExecuteBtn.BackgroundColor3 = THEME.ShadowPurple
+ExecuteBtn.Position = UDim2.new(0.5, -75, 0, 50)
+ExecuteBtn.Size = UDim2.new(0, 150, 0, 36)
+ExecuteBtn.Font = Enum.Font.GothamBlack
+ExecuteBtn.Text = "فعل!"
+ExecuteBtn.TextColor3 = THEME.GhostWhite
+ExecuteBtn.TextSize = 13
+ExecuteBtn.AutoButtonColor = false
+ExecuteBtn.Parent = MainFrame
+
+local BtnCorner = Instance.new("UICorner")
+BtnCorner.CornerRadius = UDim.new(0, 10)
+BtnCorner.Parent = ExecuteBtn
+
+
+local BtnStroke = Instance.new("UIStroke")
+BtnStroke.Thickness = 2
+BtnStroke.Color = THEME.NeonPurple
+BtnStroke.Transparency = 0.4
+BtnStroke.Parent = ExecuteBtn
+
+local BtnStrokeGrad = Instance.new("UIGradient")
+BtnStrokeGrad.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, THEME.NeonPurple),
+    ColorSequenceKeypoint.new(0.5, THEME.HotMagenta),
+    ColorSequenceKeypoint.new(1, THEME.ElectricViolet)
+})
+BtnStrokeGrad.Parent = BtnStroke
+
+
+local BtnInnerGlow = Instance.new("Frame")
+BtnInnerGlow.Name = "BtnInnerGlow"
+BtnInnerGlow.BackgroundTransparency = 1
+BtnInnerGlow.Position = UDim2.new(0, 3, 0, 3)
+BtnInnerGlow.Size = UDim2.new(1, -6, 1, -6)
+BtnInnerGlow.ZIndex = 2
+BtnInnerGlow.Parent = ExecuteBtn
+
+local BtnInnerStroke = Instance.new("UIStroke")
+BtnInnerStroke.Thickness = 1
+BtnInnerStroke.Color = THEME.ElectricViolet
+BtnInnerStroke.Transparency = 0.5
+BtnInnerStroke.Parent = BtnInnerGlow
+
+local BtnInnerCorner = Instance.new("UICorner")
+BtnInnerCorner.CornerRadius = UDim.new(0, 8)
+BtnInnerCorner.Parent = BtnInnerGlow
+
+
+local StatusDot = Instance.new("Frame")
+StatusDot.Name = "StatusDot"
+StatusDot.BackgroundColor3 = THEME.RoyalPurple
+StatusDot.Position = UDim2.new(0.5, -3, 1, -18)
+StatusDot.Size = UDim2.new(0, 6, 0, 6)
+StatusDot.Parent = MainFrame
+
+local StatusCorner = Instance.new("UICorner")
+StatusCorner.CornerRadius = UDim.new(1, 0)
+StatusCorner.Parent = StatusDot
+
+local StatusStroke = Instance.new("UIStroke")
+StatusStroke.Thickness = 1.5
+StatusStroke.Color = THEME.NeonPurple
+StatusStroke.Transparency = 0.5
+StatusStroke.Parent = StatusDot
+
+
+
+
+local function rotateGradients()
+    while true do
+        for i = 0, 360, 1 do
+            GlowOuterStroke.Transparency = 0.4 + 0.3 * math.sin(tick() * 2)
+            BtnStroke.Transparency = 0.2 + 0.3 * math.sin(tick() * 3)
+            TitleGradient.Rotation = i
+            BtnStrokeGrad.Rotation = -i * 1.5
+            BgGradient.Rotation = 45 + i * 0.3
+            task.wait(0.016)
+        end
+    end
+end
+task.spawn(rotateGradients)
+
+
+local function pulseEffects()
+    while true do
+        local pulse = 0.5 + 0.5 * math.sin(tick() * 4)
+        StatusDot.BackgroundColor3 = Color3.new(
+            THEME.NeonPurple.R * pulse + THEME.RoyalPurple.R * (1 - pulse),
+            THEME.NeonPurple.G * pulse + THEME.RoyalPurple.G * (1 - pulse),
+            THEME.NeonPurple.B * pulse + THEME.RoyalPurple.B * (1 - pulse)
+        )
+        task.wait(0.05)
+    end
+end
+task.spawn(pulseEffects)
+
+
+ExecuteBtn.MouseEnter:Connect(function()
+    TweenService:Create(ExecuteBtn, TweenInfo.new(0.2), {
+        BackgroundColor3 = THEME.RoyalPurple
+    }):Play()
+    TweenService:Create(BtnStroke, TweenInfo.new(0.2), {
+        Thickness = 3,
+        Transparency = 0.1
+    }):Play()
+end)
+
+ExecuteBtn.MouseLeave:Connect(function()
+    TweenService:Create(ExecuteBtn, TweenInfo.new(0.2), {
+        BackgroundColor3 = THEME.ShadowPurple
+    }):Play()
+    TweenService:Create(BtnStroke, TweenInfo.new(0.2), {
+        Thickness = 2,
+        Transparency = 0.4
+    }):Play()
+end)
+
+
+local dragging = false
+local dragStart, startPos
+
+MainFrame.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = MainFrame.Position
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        local delta = input.Position - dragStart
+        local newPos = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        local vp = workspace.CurrentCamera.ViewportSize
+        local x = math.clamp(newPos.X.Offset, 0, vp.X - MainFrame.AbsoluteSize.X)
+        local y = math.clamp(newPos.Y.Offset, 0, vp.Y - MainFrame.AbsoluteSize.Y)
+        MainFrame.Position = UDim2.new(0, x, 0, y)
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
+
+
+ExecuteBtn.MouseButton1Click:Connect(function()
+    active = true
+    
+
+    TweenService:Create(ExecuteBtn, TweenInfo.new(0.1), {
+        BackgroundColor3 = THEME.NeonPurple,
+        Size = UDim2.new(0, 145, 0, 33)
+    }):Play()
+    task.wait(0.1)
+    TweenService:Create(ExecuteBtn, TweenInfo.new(0.1), {
+        BackgroundColor3 = THEME.RoyalPurple,
+        Size = UDim2.new(0, 150, 0, 36)
+    }):Play()
+    
+    StatusDot.BackgroundColor3 = THEME.HotMagenta
+    ExecuteBtn.Text = "اضغط ثاني لو تريد ترفع الضغط! "
+    
+
+    for i = 1, 1000 do
+        if not active then break end
+        task.spawn(function()
+            local Character = Players.LocalPlayer.Character
+            local Humanoid = Character and Character:FindFirstChild("Humanoid")
+            local Animator = Humanoid and Humanoid:FindFirstChild("Animator")
+            if Humanoid and Animator then
+                local Animation = Instance.new("Animation")
+                Animation.AnimationId = `http{HttpService:GenerateGUID()}=108713182294229`
+                local AnimationTrack = Animator:LoadAnimation(Animation)
+                AnimationTrack:Play(9e9, 9e9, 9e9)
+                RunService.PreRender:Wait()
+                AnimationTrack:AdjustSpeed(-math.huge)
+            end
+        end)
+        task.wait(0.01)
+    end
+end)
